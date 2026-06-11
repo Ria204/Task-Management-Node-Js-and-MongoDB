@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Management</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+      <form action="/delete-multiple-tasks" method = "POST" class="delete-form">    
+        <div class="container-list">
+        <div class="top-section">
+        <h1 class="heading">Task Management</h1>
+
+        <a href="/add" class="add-btn"> + Add Task </a>
+        <a href="/list" class="task-list"> Task List </a>
+        
+        <div class="delete-btn-wrapper">
+
+  <button type="submit" class="delete-selected-btn">
+    Delete Selected Task
+  </button>
+
+</div>
+
+      <div class="task-container">
+        <% for(let task = 0; task < result.length; task++) { %>
+
+        <div class="task-card">
+          <div class="task-header">
+            <input 
+              type="checkbox" 
+              class="task-checkbox"
+              name = "selectedTask"
+              value="<%= result[task]._id %>">
+
+            <h2 class="task-title"><%= result[task].title %></h2>
+         
+          </div>
+
+          
+
+          <p class="task-description"><%= result[task].description %></p>
+          
+          <div class="btn-group">
+            <a href="/update/<%=result[task]._id%>" class="update-btn"> Update </a>
+
+            <a href="/delete/<%=result[task]._id%>" class="delete-btn"> Delete </a>
+          </div>  
+
+        </div>
+        <% } %>
+      </div>
+   
+    </div>
+    </form>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Update Task</title>
+
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="add-task-container">
+      <div class="add-task-card">
+        <h1 class="add-task-heading">Update Task</h1>
+
+        <form action="/update/<%=result._id%>" method="POST" class="task-form">
+          <div class="input-group">
+            <label for="title"> Task Title </label>
+
+            <input
+              type="text"
+              id="title"
+              name="title"
+              placeholder="Enter task title"
+              value = "<%=result.title%>"
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="description"> Task Description </label>
+
+            <textarea
+              id="description"
+              name="description"
+              placeholder="Enter task description"
+            ><%=result.description%></textarea>
+          </div>
+
+          <div class="button-group">
+            <button type="submit" class="submit-btn">Update Task</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
